@@ -22,7 +22,7 @@ public struct SimPayOrder: Sendable {
     /// Text shown on the SimPay gateway (API field `description`). Max 64 characters.
     public let transactionDescription: String?
 
-    /// Merchant reference, typically the order id (API field `control`). Max 255
+    /// Merchant reference, typically the order id (API field `control`). Max 128
     /// characters. Used by the backend to reconcile webhooks, including after an
     /// ``SimPayCheckoutResult/outcomeUnknown(_:)`` result.
     public let control: String?
@@ -47,7 +47,7 @@ public struct SimPayOrder: Sendable {
     package static let minimumAmount: Decimal = 1
     package static let maximumFractionDigits = 2
     package static let maximumDescriptionLength = 64
-    package static let maximumControlLength = 255
+    package static let maximumControlLength = 128
 
     public init(
         amount: Decimal,
@@ -77,7 +77,7 @@ public struct SimPayOrder: Sendable {
             throw Self.invalid("transactionDescription max length is 64")
         }
         if let control, control.utf16.count > Self.maximumControlLength {
-            throw Self.invalid("control max length is 255")
+            throw Self.invalid("control max length is 128")
         }
 
         guard !customerEmail.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {

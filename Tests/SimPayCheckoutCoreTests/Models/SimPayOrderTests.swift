@@ -128,11 +128,11 @@ struct SimPayOrderTests {
         } == .invalidOrder)
     }
 
-    @Test("Control is limited to 255 characters")
+    @Test("Control is limited to 128 characters")
     func controlLimit() {
-        #expect(throws: Never.self) { try order(control: String(repeating: "x", count: 255)) }
+        #expect(throws: Never.self) { try order(control: String(repeating: "x", count: 128)) }
         #expect(error { () throws(SimPayCheckoutError) in
-            try order(control: String(repeating: "x", count: 256))
+            try order(control: String(repeating: "x", count: 129))
         } == .invalidOrder)
     }
 

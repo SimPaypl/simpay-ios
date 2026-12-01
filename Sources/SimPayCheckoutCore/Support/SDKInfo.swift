@@ -5,7 +5,7 @@
 package enum SDKInfo {
 
     /// Semantic version of the SDK. Must match the released git tag.
-    package static let version = "1.0.0"
+    package static let version = "1.0.1"
 
     /// Name used to identify the SDK towards the SimPay API.
     package static let name = "SimPayCheckoutiOS"

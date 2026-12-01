@@ -26,8 +26,8 @@
 
     { "name": "description of 64 characters", "order": { "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" }, "expect": "valid" },
     { "name": "description of 65 characters", "order": { "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd" }, "expect": "invalid_order" },
-    { "name": "control of 255 characters", "order": { "control": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }, "expect": "valid" },
-    { "name": "control of 256 characters", "order": { "control": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }, "expect": "invalid_order" },
+    { "name": "control of 128 characters", "order": { "control": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }, "expect": "valid" },
+    { "name": "control of 129 characters", "order": { "control": "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc" }, "expect": "invalid_order" },
     { "name": "length counts UTF-16 units (emoji is 2)", "order": { "description": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀a" }, "expect": "invalid_order" },
 
     { "name": "blank e-mail", "order": { "customerEmail": "   " }, "expect": "invalid_order" },

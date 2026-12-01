@@ -23,7 +23,7 @@
         "amount": { "$ref": "#/$defs/amount" },
         "currency": { "type": ["string", "null"], "default": "PLN" },
         "description": { "type": ["string", "null"], "maxLength": 64 },
-        "control": { "type": ["string", "null"], "maxLength": 255 },
+        "control": { "type": ["string", "null"], "maxLength": 128 },
         "customerEmail": { "type": "string", "minLength": 1 },
         "customerCountryCode": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$" },
         "returnUrls": {
